@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>Vision Binder 2027</title>
+<style>
+:root{--bg:#090909;--panel:#141414;--panel2:#1b1b1b;--gold:#d8b45a;--gold2:#f0d58b;--muted:#a7a29a;--line:#302a1d;--white:#f5f1e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#242016 0,#090909 48%);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:28px 20px 18px;max-width:850px;margin:auto} .eyebrow{color:var(--gold);letter-spacing:3px;font-size:11px;font-weight:800}
+h1{font-family:Georgia,serif;font-size:34px;font-weight:500;margin:9px 0 4px} .sub{color:var(--muted);font-size:13px}
+main{max-width:850px;margin:auto;padding:0 16px 100px}
+.nav{display:flex;gap:8px;overflow:auto;padding:10px 0 18px;position:sticky;top:0;background:rgba(9,9,9,.92);backdrop-filter:blur(12px);z-index:5}
+.nav button{flex:0 0 auto;border:1px solid var(--line);background:#111;color:var(--muted);padding:10px 14px;border-radius:999px;font-weight:650}
+.nav button.active{background:var(--gold);color:#17130a;border-color:var(--gold)}
+section{display:none}section.active{display:block}.hero{border:1px solid #5a4825;background:linear-gradient(135deg,#211b10,#111);border-radius:20px;padding:20px;margin-bottom:14px}
+.hero h2{font:500 23px Georgia,serif;margin:0 0 8px}.hero p{color:#c7c0b1;font-size:13px;line-height:1.55;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:var(--panel);border:1px solid #29251d;border-radius:17px;padding:16px;margin-bottom:12px}
+.card h3{font-size:14px;margin:0 0 10px;color:var(--gold2)}.big{font:500 25px Georgia,serif}.muted{color:var(--muted);font-size:12px;line-height:1.5}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.progress{height:7px;border-radius:99px;background:#302c25;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,#a98231,#f0d58b);width:0}
+button,.btn{cursor:pointer} .action{border:1px solid var(--gold);background:var(--gold);color:#151109;padding:10px 14px;border-radius:11px;font-weight:750}
+.ghost{border:1px solid #49402c;background:#191711;color:var(--gold2);padding:9px 12px;border-radius:10px}
+input,textarea,select{width:100%;background:#0d0d0d;border:1px solid #393328;color:var(--white);border-radius:10px;padding:12px;font:inherit;margin:5px 0 12px}
+textarea{min-height:100px;resize:vertical}label{display:block;color:var(--muted);font-size:12px;margin-top:8px}
+.item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #29251d}.item:last-child{border:0}.item input{width:auto;margin:3px 0;accent-color:var(--gold)}.item span{font-size:13px;line-height:1.4}.done{text-decoration:line-through;color:#817c72}
+.tag{font-size:10px;color:var(--gold);letter-spacing:1px;text-transform:uppercase}
+footer{text-align:center;color:#777168;font-size:11px;padding:22px 0}
+@media(max-width:520px){h1{font-size:30px}.grid{grid-template-columns:1fr}.hero{padding:17px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">YOUR PERSONAL COMMAND CENTRE</div><h1>Vision Binder <span style="color:var(--gold)">2027</span></h1><div class="sub">Small steps. Strong habits. A meaningful year.</div></header>
+<main>
+<nav class="nav" aria-label="Main navigation">
+<button class="active" data-tab="home">Home</button><button data-tab="goals">Goals</button><button data-tab="routine">Routine</button><button data-tab="journal">Journal</button><button data-tab="savings">Savings</button>
+</nav>
+<section id="home" class="active">
+<div class="hero"><div class="tag">2027 • THE BIG PICTURE</div><h2>Build the person who can achieve the dream.</h2><p>Keep school, health, learning and family values at the centre. Progress is built through repeatable actions—not pressure to be perfect.</p></div>
+<div class="grid">
+<div class="card"><div class="tag">Learning</div><div class="big">45 min</div><div class="muted">A focused learning block when schoolwork is complete.</div></div>
+<div class="card"><div class="tag">Health</div><div class="big">15 min</div><div class="muted">A comfortable home movement session, with rest days.</div></div>
+<div class="card"><div class="tag">School first</div><div class="big">Daily</div><div class="muted">Homework, revision and enough sleep come first.</div></div>
+<div class="card"><div class="tag">Consistency</div><div class="big" id="taskCount">0 / 0</div><div class="muted">Today's routine tasks completed.</div></div>
+</div>
+<div class="card"><h3>Today's focus</h3><div id="todayTasks"></div><button class="ghost" onclick="resetTasks()">Reset today's checklist</button></div>
+</section>
+<section id="goals">
+<div class="hero"><h2>Your 2027 goals</h2><p>Turn big ambitions into safe, realistic learning and life milestones. Edit the goals as your priorities change.</p></div>
+<div class="card"><h3>Goal board</h3><div id="goalList"></div><label for="newGoal">Add a goal</label><input id="newGoal" placeholder="e.g. Finish a chapter or learn a new skill"><button class="action" onclick="addGoal()">Add goal</button></div>
+<div class="card"><h3>Trading knowledge note</h3><p class="muted">Use this space for education: market terminology, risk concepts, historical chart study and demo-only practice. Do not open funded/live accounts or handle payouts while underage, or use another person's identity.</p></div>
+</section>
+<section id="routine">
+<div class="hero"><h2>Your school-day rhythm</h2><p>Use this as a flexible guide, not a strict rulebook. During exams, prioritise revision, breaks and sleep.</p></div>
+<div class="card" id="routineList"></div>
+<div class="card"><h3>Personal reminder</h3><p class="muted">Aim for 8–10 hours of sleep. If the day runs late, shorten optional activities rather than cutting sleep.</p></div>
+</section>
+<section id="journal">
+<div class="hero"><h2>Daily reflection</h2><p>Write honestly. A good day is not only a day when everything goes perfectly.</p></div>
+<div class="card">
+<label for="journalDate">Date</label><input id="journalDate" type="date">
+<label for="journalText">What went well today?</label><textarea id="journalText" placeholder="One thing I did well..."></textarea>
+<label for="journalLearn">What did I learn?</label><textarea id="journalLearn" placeholder="A lesson from school, life or learning..."></textarea>
+<label for="journalNext">One small step for tomorrow</label><input id="journalNext" placeholder="My next step...">
+<button class="action" onclick="saveJournal()">Save reflection</button> <span id="savedMsg" class="muted"></span>
+</div><div class="card"><h3>Previous reflections</h3><div id="journalEntries" class="muted">Your saved reflections will appear here.</div></div>
+</section>
+<section id="savings">
+<div class="hero"><h2>Dream fund tracker</h2><p>A place to track ordinary personal savings with family guidance. Big gifts are long-term hopes, not deadlines or promises.</p></div>
+<div class="card"><h3>Personal savings</h3><label for="savedAmount">Amount saved (₹)</label><input id="savedAmount" type="number" min="0" step="1" placeholder="0">
+<label for="saveTarget">A realistic savings target (₹)</label><input id="saveTarget" type="number" min="0" step="1" placeholder="Set a small target if you want">
+<button class="action" onclick="saveSavings()">Update tracker</button>
+<div class="progress"><span id="saveBar"></span></div><div class="row"><span class="muted" id="saveSummary">₹0 saved</span><span class="muted" id="savePercent">0%</span></div></div>
+<div class="card"><h3>The family dream</h3><p class="muted">You mentioned wanting to make a special gift to your dad one day. Keep that dream as motivation to learn, study and make thoughtful choices. There is no need to rush or take financial risks.</p></div>
+</section>
+<footer>Made for steady progress • Your entries stay in this browser on this device.</footer>
+</main>
+<script>
+const defaults=[
+"Complete school homework and revision",
+"Take a proper break and have a snack",
+"Do a short, comfortable movement session (if appropriate)",
+"Read or learn something useful for 20–30 minutes",
+"Spend time with family and prepare for tomorrow"
+];
+const goals=[
+"Do well in school and build strong study habits",
+"Learn trading concepts through structured education and historical chart study",
+"Understand risk, patience and decision-making—without live or funded trading",
+"Build strength, mobility and healthy exercise habits at home",
+"Work towards making my family proud and being thoughtful with money"
+];
+const routine=[
+["6:00 AM","Wake up and get ready"],["7:00 AM – 12:30 PM","School"],["12:30 PM – 1:00 PM","Freshen up and lunch"],["1:00 PM – 3:00 PM","Homework / free time"],["3:00 PM – 5:00 PM","Tuition"],["5:00 PM – 6:00 PM","Snack and break"],["6:00 PM – 7:00 PM","Homework / revision"],["7:00 PM – 7:15 PM","Optional light workout"],["7:15 PM – 7:30 PM","Bath and reset"],["7:30 PM – 8:00 PM","Reading"],["8:00 PM – 8:45 PM","Learning block (optional)"],["8:45 PM onward","Family time, dinner and wind down"]
+];
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("section").forEach(s=>s.classList.toggle("active",s.id===b.dataset.tab));}));
+function renderTasks(){let checks=get("checks",{});document.getElementById("todayTasks").innerHTML=defaults.map((t,i)=>`<label class="item"><input type="checkbox" ${checks[i]?"checked":""} onchange="toggleTask(${i},this.checked)"><span class="${checks[i]?"done":""}">${t}</span></label>`).join("");let n=Object.values(checks).filter(Boolean).length;document.getElementById("taskCount").textContent=n+" / "+defaults.length}
+function toggleTask(i,v){let c=get("checks",{});c[i]=v;put("checks",c);renderTasks()}
+function resetTasks(){put("checks",{});renderTasks()}
+function renderGoals(){let g=get("goals",goals);document.getElementById("goalList").innerHTML=g.map((x,i)=>`<div class="item"><span style="flex:1">${x}</span><button class="ghost" onclick="removeGoal(${i})">Remove</button></div>`).join("")}
+function addGoal(){let x=document.getElementById("newGoal").value.trim();if(!x)return;let g=get("goals",goals);g.push(x);put("goals",g);document.getElementById("newGoal").value="";renderGoals()}
+function removeGoal(i){let g=get("goals",goals);g.splice(i,1);put("goals",g);renderGoals()}
+function renderRoutine(){document.getElementById("routineList").innerHTML=routine.map(([t,d])=>`<div class="item"><span style="color:var(--gold);min-width:105px;font-weight:700">${t}</span><span>${d}</span></div>`).join("")}
+function saveJournal(){let date=document.getElementById("journalDate").value||new Date().toISOString().slice(0,10);let entries=get("journals",[]);entries.unshift({date,text:document.getElementById("journalText").value,learn:document.getElementById("journalLearn").value,next:document.getElementById("journalNext").value});put("journals",entries);document.getElementById("savedMsg").textContent="Saved on this device.";renderJournals()}
+function renderJournals(){let e=get("journals",[]);document.getElementById("journalEntries").innerHTML=e.length?e.map(x=>`<div class="item"><div><b style="color:var(--gold2)">${x.date}</b><p>${esc(x.text)}</p><p>${esc(x.learn)}</p><p><i>Next: ${esc(x.next)}</i></p></div></div>`).join(""):"Your saved reflections will appear here."}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function saveSavings(){let a=Math.max(0,Number(document.getElementById("savedAmount").value)||0),t=Math.max(0,Number(document.getElementById("saveTarget").value)||0);put("savings",{a,t});renderSavings()}
+function renderSavings(){let s=get("savings",{a:0,t:0});document.getElementById("savedAmount").value=s.a;document.getElementById("saveTarget").value=s.t||"";let p=s.t?Math.min(100,Math.round(s.a/s.t*100)):0;document.getElementById("saveBar").style.width=p+"%";document.getElementById("saveSummary").textContent="₹"+s.a.toLocaleString("en-IN")+" saved";document.getElementById("savePercent").textContent=s.t?p+"% of target":"Set a target to see progress"}
+document.getElementById("journalDate").value=new Date().toISOString().slice(0,10);
+renderTasks();renderGoals();renderRoutine();renderJournals();renderSavings();
+</script>
+</body></html>
